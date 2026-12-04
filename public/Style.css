@@ -1,0 +1,422 @@
+/* ==========================================================
+   Sistema de Chamados de TI - folha de estilo única
+   Caminho: public/css/estilo.css
+   Serve para todas as telas (View/*.php).
+   ========================================================== */
+
+/* ---------- 1) Cores e medidas em um só lugar ----------
+   Para mudar o visual do sistema inteiro, mexa só aqui. */
+:root {
+    --fundo:      #f4f6fa;
+    --cartao:     #ffffff;
+    --texto:      #1f2937;
+    --suave:      #6b7280;
+    --borda:      #e2e6ee;
+    --destaque:   #2563eb;
+    --destaque-h: #1d4ed8;
+    --perigo:     #dc2626;
+    --perigo-h:   #b91c1c;
+    --ok-fundo:   #ecfdf3;
+    --ok-texto:   #166534;
+    --erro-fundo: #fef2f2;
+    --erro-texto: #991b1b;
+    --raio:       10px;
+}
+
+/* Tema escuro automático, se o computador da pessoa estiver no modo escuro */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fundo:      #0f172a;
+        --cartao:     #1e293b;
+        --texto:      #e5e7eb;
+        --suave:      #94a3b8;
+        --borda:      #334155;
+        --destaque:   #3b82f6;
+        --destaque-h: #60a5fa;
+        --perigo:     #ef4444;
+        --perigo-h:   #f87171;
+        --ok-fundo:   #052e1a;
+        --ok-texto:   #86efac;
+        --erro-fundo: #3b0d0d;
+        --erro-texto: #fca5a5;
+    }
+}
+
+/* ---------- 2) Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+/* Garante que elementos com o atributo "hidden" realmente sumam */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    max-width: 1100px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+h1 {
+    margin: 1.5rem 0 1rem;
+    font-size: 1.6rem;
+    line-height: 1.25;
+}
+
+h2 {
+    margin: 2rem 0 .75rem;
+    font-size: 1.15rem;
+}
+
+p {
+    margin: 0 0 .9rem;
+}
+
+a {
+    color: var(--destaque);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--borda);
+}
+
+/* ---------- 2b) Logo SkyTech no topo de todas as telas ----------
+   Aparece sem mexer no HTML. O arquivo fica em public/img/logo.svg */
+body::before {
+    content: "";
+    display: block;
+    height: 44px;
+    margin: 0 0 1.25rem;
+    background: url("../img/logo.svg") no-repeat center / contain;
+}
+
+/* Nas telas de login e cadastro a logo é maior */
+body:has(input[type="password"])::before {
+    height: 64px;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- 3) Barra do topo (o primeiro parágrafo com "Olá, nome | links") ---------- */
+body > p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .75rem;
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    color: var(--suave);
+    font-size: .95rem;
+}
+
+/* ---------- 4) Mensagens ---------- */
+p.sucesso,
+ul.erros,
+ul#erros-js {
+    margin: 0 0 1rem;
+    padding: .75rem 1rem;
+    border-radius: var(--raio);
+    font-size: .95rem;
+}
+
+p.sucesso {
+    background: var(--ok-fundo);
+    color: var(--ok-texto);
+    border: 1px solid var(--ok-texto);
+}
+
+ul.erros,
+ul#erros-js {
+    list-style: none;
+    background: var(--erro-fundo);
+    color: var(--erro-texto);
+    border: 1px solid var(--erro-texto);
+}
+
+ul.erros li + li,
+ul#erros-js li + li {
+    margin-top: .25rem;
+}
+
+/* ---------- 5) Listas soltas na página (menu do painel e dados do chamado) ---------- */
+body > ul:not(.erros):not(#erros-js) {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+
+body > ul:not(.erros):not(#erros-js) > li {
+    padding: .7rem 1rem;
+}
+
+body > ul:not(.erros):not(#erros-js) > li + li {
+    border-top: 1px solid var(--borda);
+}
+
+/* ---------- 6) Formulários ---------- */
+body > form {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+label {
+    display: block;
+    margin-bottom: .3rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+/* O <br> depois do label deixaria um espaço sobrando */
+label + br {
+    display: none;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: .6rem .75rem;
+    background: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+button {
+    padding: .6rem 1.1rem;
+    background: var(--destaque);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--destaque-h);
+}
+
+/* Formulário de uma linha só: campo + botão (nova categoria) */
+body > form > input[type="text"] {
+    width: min(100%, 320px);
+    margin-right: .5rem;
+}
+
+/* Formulários centralizados: cartão mais estreito, no meio da página */
+body > form {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Avisos e títulos que vêm logo antes do formulário acompanham a mesma largura */
+p.sucesso:has(+ form),
+ul.erros:has(+ form) {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1:has(+ form),
+h1:has(+ .sucesso + form),
+h1:has(+ .erros + form),
+h2:has(+ form) {
+    text-align: center;
+}
+
+/* No formulário de uma linha (nova categoria), campo e botão ficam no centro */
+body > form:not(:has(p)) {
+    text-align: center;
+}
+
+/* ---------- 7) Telas de entrada: login e cadastro (as que têm campo de senha) ---------- */
+body:has(input[type="password"]) {
+    max-width: 420px;
+    padding-top: 8vh;
+}
+
+body:has(input[type="password"]) h1 {
+    text-align: center;
+}
+
+body:has(input[type="password"]) form button {
+    width: 100%;
+    margin-top: .25rem;
+}
+
+body:has(input[type="password"]) > p {
+    text-align: center;
+    color: var(--suave);
+}
+
+/* ---------- 8) Tabelas ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+    font-size: .93rem;
+}
+
+th,
+td {
+    padding: .65rem .8rem;
+    border: 0;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--fundo);
+    color: var(--suave);
+    font-size: .8rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: var(--fundo);
+}
+
+/* Campos dentro da tabela ficam do tamanho do conteúdo */
+table input,
+table select {
+    width: auto;
+    padding: .4rem .55rem;
+}
+
+table button {
+    padding: .4rem .8rem;
+    font-size: .88rem;
+}
+
+table form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: 0 0 .4rem;
+}
+
+table form:last-child {
+    margin-bottom: 0;
+}
+
+/* Botão "Desativar" em vermelho (o formulário que tem acao = desativar) */
+form:has(input[name="acao"][value="desativar"]) button {
+    background: var(--perigo);
+}
+
+form:has(input[name="acao"][value="desativar"]) button:hover {
+    background: var(--perigo-h);
+}
+
+/* "Ver descrição" */
+details {
+    margin-top: .35rem;
+    color: var(--suave);
+    font-size: .88rem;
+}
+
+summary {
+    color: var(--destaque);
+    cursor: pointer;
+}
+
+details[open] > summary {
+    margin-bottom: .3rem;
+}
+
+/* ---------- 9) Comentários do chamado (cada <div> solto na página) ---------- */
+body > div {
+    margin-bottom: .75rem;
+    padding: .9rem 1rem;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--destaque);
+    border-radius: var(--raio);
+}
+
+body > div > p:first-child {
+    margin-bottom: .35rem;
+    color: var(--suave);
+    font-size: .88rem;
+}
+
+body > div > p:first-child strong {
+    color: var(--texto);
+}
+
+body > div > p:last-of-type {
+    margin-bottom: 0;
+}
+
+body > div > hr {
+    display: none;
+}
+
+/* ---------- 10) Telas pequenas (celular) ---------- */
+@media (max-width: 760px) {
+    body {
+        padding: 1rem .75rem 2.5rem;
+    }
+
+    /* Tabela larga rola para o lado em vez de estourar a tela */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    td details {
+        white-space: normal;
+        min-width: 220px;
+    }
+}
